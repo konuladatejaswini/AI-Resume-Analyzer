@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<div class="container">
+    <head>
+        <title>🤖 AI Resume Analyzer</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"rel="stylesheet">
+        <link rel="stylesheet" href="{{url_for('static',filename='style.css') }}">
+
+    </head>
+    <body>
+        <h1>AI Resume Analyzer</h1>
+        <form action="/" method="POST" enctype="multipart/form-data">
+            <label>Upload Resume</label><br><br>
+            <input type="file" name="resume"><br><br>
+            <label>Paste Job Description</label><br><br>
+            <textarea name="job_description" rows="10" cols="50"></textarea><br><br>
+            <button type="submit">Analyze Resume</button>
+            {% if resume_text %}
+            <h2>Extracted Resume</h2>
+            <pre>{{resume_text}}</pre>
+            {% endif %}
+        </form>
+        <footer>
+            <p>Developed by Tejaswini Konulada © 2026</p>
+        </footer>
+    </body>
+    <h2>📊 Resume Analysis</h2>
+    <p><strong>Skill Match Percentage:</strong> {{ skill_match_percentage if skill_match_percentage is defined else 0}}%</p>
+    <div class="progress">
+        <div class="progress-bar" style="width: {{ skill_match_percentage if skill_match_percentage is defined else 0 }}%;"></div>
+    </div>
+    <h3>Overall Result</h3>
+    <div class="status">
+        {{ status }}
+    </div>
+    <p><strong>AI Match Percentage:</strong> {{ ai_match_percentage if ai_match_percentage is defined else 0 }}%</p>
+    <h3>✅ Matched Skills</h3>
+    <ul>
+    {% for skill in matched_skills %}
+        <li>✅ {{ skill }}</li>
+    {% endfor %}
+    </ul>
+    <h3>❌ Missing Skills</h3>
+    <ul>
+    {% for skill in missing_skills %}
+            <li>❌ {{ skill }}</li>
+    {% endfor %}
+    </ul>
+    <h3>💡Recommendations</h3>
+    <ul>
+        {% for item in skill_recommendations %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    <br>
+    <a href="/download">
+        <button type="button">📄 Download Report</button>
+    </a>
+</div>
+</html>
